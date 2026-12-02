@@ -255,6 +255,43 @@ elif page == "Virtual Portfolio":
         st.info("Your virtual portfolio is empty. Add a holding above.")
 
 elif page == "AI Assistant":
+    st.title("🤖 AI Stock Assistant")
+    st.write("Ask questions about the stock market.")
+
+    user_question = st.text_input("Ask your question:")
+
+    if st.button("Ask AI"):
+        if user_question:
+            with st.spinner("AI is thinking..."):
+                try:
+                    from openai import OpenAI
+
+                    client = OpenAI(
+                        api_key=st.secrets["OPENAI_API_KEY"]
+                    )
+
+                    response = client.responses.create(
+                        model="gpt-4.1-mini",
+                        input=f"""
+                        You are MarketMind AI, a helpful
+                        stock market education assistant.
+
+                        Answer this question clearly:
+                        {user_question}
+
+                        Explain financial terms simply.
+                        Do not guarantee stock returns.
+                        """
+                    )
+
+                    st.success("AI Answer")
+                    st.write(response.output_text)
+
+                except Exception as e:
+                    st.error(f"Error: {e}")
+        else:
+            st.warning("Please enter a question.")
+
     st.title("🤖 MarketMind AI Assistant")
     st.write("Your friendly financial learning assistant.")
 
